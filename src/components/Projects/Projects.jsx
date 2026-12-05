@@ -1,45 +1,41 @@
 import { Link } from "react-router-dom";
-import { FaArrowRight } from "react-icons/fa";
+import { GoArrowRight } from "react-icons/go";
 
 import useFetchProjects from "./FetchProjects";
 import ProjectCard from "./ProjectCard";
-import useReveal from "../../hooks/useReveal";
 import "./Projects.css";
 
 const Projects = () => {
   const { loading, projects } = useFetchProjects("portfolioHomeProjects");
-  useReveal([loading, projects.length]);
 
   return (
     <section className="section" id="projects">
       <div className="container">
-        <div
-          className="section-head projects-head reveal"
-          data-watermark="03 // WORK"
-        >
+        <div className="spec-head">
           <div>
-            <p className="section-eyebrow">
-              <span className="section-index">03</span> &#47;&#47; Work
-            </p>
-            <h2 className="section-title">
-              Featured <span className="gradient-text">Projects</span>
-            </h2>
-            <p className="section-subtitle">
-              A selection of applications, enterprise integrations, and systems
-              I&apos;ve designed, built, and shipped.
-            </p>
+            <div className="spec-kicker">
+              <span className="spec-index">03</span>
+              <span className="section-label">DEPLOYED SYSTEMS</span>
+            </div>
+            <h2 className="section-title">Selected Projects</h2>
           </div>
-          <Link to="/projects" className="btn btn-ghost projects-head-cta">
-            All projects <FaArrowRight />
+
+          <Link to="/projects" className="spec-head-link">
+            All projects <GoArrowRight aria-hidden="true" />
           </Link>
         </div>
 
         {loading ? (
-          <div className="loading" />
+          <div className="loading" aria-label="Loading projects" />
         ) : (
           <div className="projects-grid">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} {...project} />
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                {...project}
+                index={index}
+                featured={index === 0}
+              />
             ))}
           </div>
         )}

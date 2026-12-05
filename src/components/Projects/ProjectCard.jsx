@@ -1,65 +1,61 @@
 import PropTypes from "prop-types";
-import { FaArrowUpRightFromSquare, FaCode } from "react-icons/fa6";
+import { GoArrowUpRight } from "react-icons/go";
 
-const ProjectCard = ({ title, url, img, description, tags = [] }) => {
-  let hostLabel = "github.com/ravishkaw";
-  try {
-    if (url) {
-      const parsed = new URL(url);
-      hostLabel = parsed.hostname.replace(/^www\./, "");
-    }
-  } catch {
-    /* keep default */
-  }
+const ProjectCard = ({
+  title,
+  url,
+  img,
+  description,
+  tags = [],
+  index = 0,
+  featured = false,
+}) => {
+  const code = `PRJ-${String(index + 1).padStart(2, "0")}`;
 
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="card project-card reveal is-visible"
+      className={`project-card ${featured ? "project-card-featured" : ""}`}
     >
-      {/* Browser Window Top Chrome */}
-      <div className="project-chrome" aria-hidden="true">
-        <div className="project-chrome-dots">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span className="project-chrome-url">{hostLabel}</span>
-        <span className="project-chrome-arrow">
-          <FaArrowUpRightFromSquare />
+      <div className="project-strip">
+        <span className="project-code tabular">{code}</span>
+        <span className="project-open">
+          OPEN <GoArrowUpRight aria-hidden="true" />
         </span>
       </div>
 
-      <div className="project-thumb">
+      <div className="project-content">
         {img ? (
-          <img src={img} alt={`Screenshot of ${title}`} loading="lazy" />
+          <div className="project-thumb">
+            <img src={img} alt={`Screenshot of ${title}`} loading="lazy" />
+          </div>
         ) : (
-          <div className="project-thumb-fallback">
-            <div className="project-thumb-grid" aria-hidden="true" />
-            <div className="project-thumb-icon">
-              <FaCode />
-            </div>
-            <span className="project-thumb-label">
-              {tags[0] || "Engineering"}
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div className="project-body">
-        <h3 className="project-title">{title}</h3>
-        {description && <p className="project-desc">{description}</p>}
-        {tags.length > 0 && (
-          <div className="project-tags">
-            {tags.map((tag) => (
-              <span key={tag} className="tag">
-                {tag}
+          featured && (
+            <div className="project-plate" aria-hidden="true">
+              <span className="project-plate-code tabular">{code}</span>
+              <span className="project-plate-domain">
+                {tags[0] || "SYSTEM"}
               </span>
-            ))}
-          </div>
+            </div>
+          )
         )}
+
+        <div className="project-body">
+          <h3 className="project-title">{title}</h3>
+          {description && <p className="project-desc">{description}</p>}
+
+          {tags.length > 0 && (
+            <div className="project-tags">
+              {tags.map((tag) => (
+                <span key={tag} className="tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </a>
   );
@@ -71,6 +67,8 @@ ProjectCard.propTypes = {
   img: PropTypes.string,
   description: PropTypes.string,
   tags: PropTypes.arrayOf(PropTypes.string),
+  index: PropTypes.number,
+  featured: PropTypes.bool,
 };
 
 export default ProjectCard;

@@ -1,25 +1,28 @@
 .notfound {
-  min-height: 80vh;
-  display: grid;
-  place-items: center;
-  padding-top: 7rem;
+  min-height: calc(100vh - 130px);
+  display: flex;
+  align-items: center;
 }
 
-.notfound-inner {
+.notfound-frame {
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
   gap: 0.75rem;
 }
 
 .notfound-code {
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 14vw, 8rem);
-  font-weight: 800;
-  line-height: 1;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 
 .notfound-text {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }

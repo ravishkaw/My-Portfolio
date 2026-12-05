@@ -1,20 +1,18 @@
 import { Link } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
+import { GoArrowLeft } from "react-icons/go";
 
 import useFetchProjects from "../../components/Projects/FetchProjects";
 import ProjectCard from "../../components/Projects/ProjectCard";
-import useReveal from "../../hooks/useReveal";
 import usePageMeta from "../../hooks/usePageMeta";
 import "../../components/Projects/Projects.css";
 import "./Projects.css";
 
 const ProjectsPage = () => {
   const { loading, projects } = useFetchProjects("projects");
-  useReveal([loading, projects.length]);
   usePageMeta({
     title: "Projects - Ravishka Wijerathne",
     description:
-      "A complete archive of software projects built by Ravishka Wijerathne, from full-stack applications to enterprise integrations.",
+      "Archive of software projects built by Ravishka Wijerathne, from full-stack web applications to enterprise ERP integrations.",
     path: "/projects",
   });
 
@@ -22,25 +20,34 @@ const ProjectsPage = () => {
     <section className="section page-section">
       <div className="container">
         <Link to="/" className="back-link">
-          <FaArrowLeft /> Back home
+          <GoArrowLeft aria-hidden="true" /> Home
         </Link>
 
-        <div className="section-head">
-          <p className="section-eyebrow">Archive</p>
-          <h1 className="section-title">
-            All <span className="gradient-text">Projects</span>
-          </h1>
-          <p className="section-subtitle">
-            Everything I&apos;ve architected, built, and shipped so far.
-          </p>
+        <div className="spec-head">
+          <div>
+            <div className="spec-kicker">
+              <span className="spec-index">03</span>
+              <span className="section-label">PROJECT ARCHIVE</span>
+            </div>
+            <h1 className="section-title">All Projects</h1>
+            <p className="section-subtitle">
+              Full-stack applications, backend APIs, and enterprise
+              integrations.
+            </p>
+          </div>
         </div>
 
         {loading ? (
-          <div className="loading" />
+          <div className="loading" aria-label="Loading projects" />
         ) : (
           <div className="projects-grid">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} {...project} />
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                {...project}
+                index={index}
+                featured={index === 0}
+              />
             ))}
           </div>
         )}

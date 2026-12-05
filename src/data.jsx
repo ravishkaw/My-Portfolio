@@ -1,43 +1,10 @@
-import {
-  FaLinkedin,
-  FaGithub,
-  FaReact,
-  FaJava,
-  FaNode,
-  FaGitAlt,
-  FaDocker,
-  FaGraduationCap,
-  FaBriefcase,
-  FaHtml5,
-  FaServer,
-  FaDatabase,
-  FaCodeBranch,
-  FaNetworkWired,
-  FaCogs,
-} from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 import {
   MdEmail,
   MdPhoneAndroid,
   MdWhatsapp,
   MdLocationOn,
 } from "react-icons/md";
-import {
-  SiExpress,
-  SiJavascript,
-  SiTypescript,
-  SiSpringboot,
-  SiMysql,
-  SiPostgresql,
-  SiMongodb,
-  SiTailwindcss,
-  SiPostman,
-  SiVite,
-  SiNestjs,
-  SiAngular,
-  SiLinux,
-  SiNginx,
-  SiSap,
-} from "react-icons/si";
 
 export const profile = {
   name: "Ravishka Wijerathne",
@@ -46,41 +13,22 @@ export const profile = {
   location: "Colombo, Sri Lanka",
   headline: "Software Engineer",
   tagline:
-    "Building scalable web applications, reliable APIs, and enterprise integrations.",
+    "Building full-stack web applications, backend APIs, and SAP Business One integrations.",
   aboutIntro:
-    "I'm a Software Engineer working across the stack to build modern web applications, APIs, and enterprise solutions.",
+    "I'm a Software Engineer at Pristine Solutions (Pvt) Ltd and a BIT graduate of the University of Colombo.",
   aboutBody:
-    "With a computer science background from UOC and hands-on experience across modern web frameworks and enterprise platforms, I focus on writing clean, maintainable code that solves real problems.",
+    "My work sits between modern web development and enterprise ERP systems—building TypeScript, React, Angular, Node.js, NestJS, .NET, and Java services backed by MS SQL Server, SAP HANA, and MongoDB, and integrating them with SAP Business One and SAP Customer Checkout.",
   resumeUrl:
     "https://drive.google.com/file/d/1iw27BXIuom_5H1RBqT6ZbKy8leJcN6g2/view",
   email: "ravishkawj@gmail.com",
-  status: "Software Engineer · Pristine Solutions",
 };
 
 export const navLinks = [
   { id: 1, name: "Home", url: "/", section: "home" },
   { id: 2, name: "About", url: "/#about", section: "about" },
-  { id: 3, name: "Skills", url: "/#skills", section: "skills" },
+  { id: 3, name: "Stack", url: "/#skills", section: "skills" },
   { id: 4, name: "Projects", url: "/#projects", section: "projects" },
   { id: 5, name: "Contact", url: "/#contact", section: "contact" },
-];
-
-export const stats = [
-  {
-    id: 1,
-    value: "2+ Yrs",
-    label: "Experience",
-  },
-  {
-    id: 2,
-    value: "Full-Stack",
-    label: "Web & Enterprise",
-  },
-  {
-    id: 3,
-    value: "BIT (UOC)",
-    label: "IT Graduate",
-  },
 ];
 
 export const fallbackProjects = [
@@ -119,40 +67,33 @@ export const highlights = [
     title: "Software Engineer",
     org: "Pristine Solutions (Pvt) Ltd",
     period: "Sep 2026 – Present",
-    badge: "Promoted",
+    badge: "Current",
     description:
-      "Building full-stack web applications, backend APIs, and SAP Business One integrations.",
-    icon: <FaBriefcase />,
+      "Full-stack web applications, backend APIs, and SAP Business One integrations.",
   },
   {
     id: 2,
     title: "Associate Software Engineer",
     org: "Pristine Solutions (Pvt) Ltd",
     period: "Aug 2025 – Sep 2026",
-    badge: "Associate",
     description:
-      "Developed enterprise integrations, custom SAP Customer Checkout (CCO) plugins, and REST APIs.",
-    icon: <FaCogs />,
+      "Enterprise integrations, custom SAP Customer Checkout (CCO) plugins, and REST APIs.",
   },
   {
     id: 3,
     title: "Intern Software Engineer",
     org: "Synexis Technologies",
     period: "Jan 2025 – Aug 2025",
-    badge: "Internship",
     description:
-      "Built features across web applications, admin portals, and desktop software.",
-    icon: <FaServer />,
+      "Features across web portals, travel applications, and desktop software.",
   },
   {
     id: 4,
-    title: "BIT - Information Technology",
+    title: "BIT – Information Technology",
     org: "University of Colombo",
-    period: "Completed Aug 2025",
-    badge: "Degree",
+    period: "Graduated Aug 2025",
     description:
-      "Bachelor of Information Technology covering software engineering, full-stack development, and databases.",
-    icon: <FaGraduationCap />,
+      "Bachelor of Information Technology covering software engineering, web systems, and databases.",
   },
 ];
 
@@ -164,7 +105,7 @@ export const timeline = [
     title: "Software Engineer",
     org: "Pristine Solutions (Pvt) Ltd",
     type: "work",
-    badge: "Promoted",
+    badge: "Current",
     description:
       "Promoted to Software Engineer, working across web applications, backend APIs, and enterprise integrations.",
     bullets: [
@@ -188,7 +129,6 @@ export const timeline = [
     title: "Associate Software Engineer",
     org: "Pristine Solutions (Pvt) Ltd",
     type: "work",
-    badge: "Associate",
     description:
       "Developed enterprise integrations, POS extensions, and backend APIs.",
     bullets: [
@@ -207,7 +147,7 @@ export const timeline = [
   {
     id: 3,
     date: "2025-08-15",
-    dateLabel: "August 2025",
+    dateLabel: "Aug 2025",
     title: "BIT (Bachelor of Information Technology)",
     org: "University of Colombo",
     type: "education",
@@ -231,7 +171,6 @@ export const timeline = [
     title: "Intern Software Engineer",
     org: "Synexis Technologies",
     type: "work",
-    badge: "Internship",
     description:
       "Contributed to web portals, travel applications, and desktop software.",
     bullets: [
@@ -243,7 +182,7 @@ export const timeline = [
   {
     id: 5,
     date: "2024-08-15",
-    dateLabel: "August 2024",
+    dateLabel: "Aug 2024",
     title: "Higher Diploma in Information Technology",
     org: "University of Colombo",
     type: "education",
@@ -254,7 +193,7 @@ export const timeline = [
   {
     id: 6,
     date: "2024-07-15",
-    dateLabel: "July 2024",
+    dateLabel: "Jul 2024",
     title: "Diploma in Information Technology",
     org: "University of Colombo",
     type: "education",
@@ -265,7 +204,7 @@ export const timeline = [
   {
     id: 7,
     date: "2023-01-01",
-    dateLabel: "Certification",
+    dateLabel: "2023",
     title: "Meta Front-End Developer Certificate",
     org: "Meta / Coursera",
     type: "certification",
@@ -275,68 +214,58 @@ export const timeline = [
   },
 ];
 
-/* Clean, simplified skill groups */
 export const skillGroups = [
   {
     id: 1,
     group: "Languages",
-    domain: "Core Development",
     items: [
-      { name: "TypeScript", icon: <SiTypescript /> },
-      { name: "JavaScript", icon: <SiJavascript /> },
-      { name: "SQL / SQLScript", icon: <FaDatabase /> },
-      { name: "Java", icon: <FaJava /> },
-      { name: "HTML5 / CSS3", icon: <FaHtml5 /> },
+      "TypeScript",
+      "JavaScript",
+      "Java",
+      "C# / .NET",
+      "SQL / SQLScript",
+      "HTML5 & CSS3",
     ],
   },
   {
     id: 2,
-    group: "Frameworks & Web",
-    domain: "Application Development",
+    group: "Web & Backend",
     items: [
-      { name: "React", icon: <FaReact /> },
-      { name: "Angular", icon: <SiAngular /> },
-      { name: "NestJS", icon: <SiNestjs /> },
-      { name: "Node.js", icon: <FaNode /> },
-      { name: "Express.js", icon: <SiExpress /> },
-      { name: "Spring Boot", icon: <SiSpringboot /> },
-      { name: "Tailwind CSS", icon: <SiTailwindcss /> },
+      "React",
+      "Angular",
+      "Node.js",
+      "NestJS",
+      "Express.js",
+      "Spring Boot",
+      "ASP.NET",
+      "Tailwind CSS",
     ],
   },
   {
     id: 3,
-    group: "Enterprise Ecosystems",
-    domain: "ERP & Integrations",
+    group: "Enterprise & ERP",
     items: [
-      { name: "SAP Business One", icon: <SiSap /> },
-      { name: "SAP Customer Checkout", icon: <SiSap /> },
-      { name: "Service Layer APIs", icon: <FaNetworkWired /> },
-      { name: "B1iF Integrations", icon: <FaCodeBranch /> },
+      "SAP Business One",
+      "SAP Customer Checkout",
+      "Service Layer APIs",
+      "B1iF Integrations",
     ],
   },
   {
     id: 4,
     group: "Databases",
-    domain: "Data & Storage",
     items: [
-      { name: "MongoDB", icon: <SiMongodb /> },
-      { name: "SAP HANA DB", icon: <SiSap /> },
-      { name: "PostgreSQL", icon: <SiPostgresql /> },
-      { name: "MySQL", icon: <SiMysql /> },
+      "MS SQL Server",
+      "SAP HANA",
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
     ],
   },
   {
     id: 5,
-    group: "Tools & Environment",
-    domain: "Workflow & Platform",
-    items: [
-      { name: "Git", icon: <FaGitAlt /> },
-      { name: "Docker", icon: <FaDocker /> },
-      { name: "Linux", icon: <SiLinux /> },
-      { name: "Nginx", icon: <SiNginx /> },
-      { name: "Postman", icon: <SiPostman /> },
-      { name: "Vite", icon: <SiVite /> },
-    ],
+    group: "Infrastructure & Tools",
+    items: ["Git", "Docker", "Linux", "Nginx", "Postman", "Vite"],
   },
 ];
 
@@ -358,7 +287,7 @@ export const contacts = [
   {
     id: 3,
     label: "WhatsApp",
-    details: "Chat on WhatsApp",
+    details: "Message on WhatsApp",
     url: "https://wa.me/message/TXZIG3WXVCNGD1",
     icon: <MdWhatsapp />,
   },

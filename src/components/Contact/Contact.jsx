@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaArrowRight, FaRegCopy, FaCheck } from "react-icons/fa";
+import { GoArrowUpRight, GoCheck, GoCopy } from "react-icons/go";
 import { contacts, socialLinks, profile } from "../../data";
 import "./Contact.css";
 
@@ -10,7 +10,7 @@ const Contact = () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${profile.email}`;
     }
@@ -19,76 +19,54 @@ const Contact = () => {
   return (
     <section className="section" id="contact">
       <div className="container">
-        <div className="card contact-panel reveal">
-          <div className="contact-copy">
-            <p className="section-eyebrow">
-              <span className="section-index">04</span> &#47;&#47; Contact
-            </p>
-            <h2 className="section-title">
-              Let&apos;s build something{" "}
-              <span className="gradient-text">remarkable</span>.
-            </h2>
-            <p className="section-subtitle">
-              Whether it&apos;s an engineering role, an enterprise integration
-              challenge, or a collaboration—my inbox is always open.
+        <div className="spec-head">
+          <div>
+            <div className="spec-kicker">
+              <span className="spec-index">04</span>
+              <span className="section-label">CONTACT</span>
+            </div>
+            <h2 className="section-title">Get in touch</h2>
+          </div>
+        </div>
+
+        <div className="contact-frame">
+          <div className="contact-lead-cell">
+            <p className="contact-copy">
+              Available for software engineering roles, enterprise ERP
+              integrations, or technical collaborations.
             </p>
 
-            <div className="contact-cta-row">
+            <div className="contact-actions">
               <a
                 href={`mailto:${profile.email}`}
-                className="btn btn-primary contact-cta"
+                className="btn btn-primary"
               >
-                Send an email <FaArrowRight />
+                Email me <GoArrowUpRight aria-hidden="true" />
               </a>
               <button
                 type="button"
                 onClick={copyEmail}
-                className="btn btn-ghost contact-copy-btn"
+                className="btn btn-ghost"
                 aria-label="Copy email address"
               >
                 {copied ? (
                   <>
-                    <FaCheck className="contact-copied-icon" /> Copied!
+                    <GoCheck aria-hidden="true" /> Copied
                   </>
                 ) : (
                   <>
-                    <FaRegCopy /> Copy email
+                    <GoCopy aria-hidden="true" /> Copy email
                   </>
                 )}
               </button>
             </div>
-
-            <ul className="contact-socials">
-              {socialLinks.map(({ id, name, url, icon }) => (
-                <li key={id}>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit my ${name} profile`}
-                    title={name}
-                  >
-                    {icon}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <ul className="contact-list">
-            {contacts.map(({ id, label, details, url, icon }) => {
-              const content = (
-                <>
-                  <span className="contact-icon">{icon}</span>
-                  <span className="contact-meta">
-                    <span className="contact-label">{label}</span>
-                    <span className="contact-value">{details}</span>
-                  </span>
-                </>
-              );
-
-              return (
-                <li key={id}>
+          <dl className="contact-table">
+            {contacts.map(({ id, label, details, url }) => (
+              <div key={id} className="contact-table-row">
+                <dt className="contact-table-term">{label}</dt>
+                <dd className="contact-table-val">
                   {url ? (
                     <a
                       href={url}
@@ -98,19 +76,37 @@ const Contact = () => {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="contact-item"
+                      className="contact-link"
                     >
-                      {content}
+                      {details}
+                      {url.startsWith("http") && (
+                        <GoArrowUpRight aria-hidden="true" />
+                      )}
                     </a>
                   ) : (
-                    <div className="contact-item contact-item-static">
-                      {content}
-                    </div>
+                    <span>{details}</span>
                   )}
-                </li>
-              );
-            })}
-          </ul>
+                </dd>
+              </div>
+            ))}
+
+            {socialLinks.map(({ id, name, url }) => (
+              <div key={`social-${id}`} className="contact-table-row">
+                <dt className="contact-table-term">{name}</dt>
+                <dd className="contact-table-val">
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-link"
+                  >
+                    {url.replace(/^https:\/\/(www\.)?/, "")}{" "}
+                    <GoArrowUpRight aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

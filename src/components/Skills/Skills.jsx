@@ -1,58 +1,41 @@
-import {
-  FaCode,
-  FaLayerGroup,
-  FaDatabase,
-  FaProjectDiagram,
-  FaTools,
-} from "react-icons/fa";
 import { skillGroups } from "../../data";
 import "./Skills.css";
-
-const groupIcons = {
-  1: <FaCode />,
-  2: <FaLayerGroup />,
-  3: <FaDatabase />,
-  4: <FaProjectDiagram />,
-  5: <FaTools />,
-};
 
 const Skills = () => {
   return (
     <section className="section" id="skills">
       <div className="container">
-        <div className="section-head reveal" data-watermark="02 // STACK">
-          <p className="section-eyebrow">
-            <span className="section-index">02</span> &#47;&#47; Toolbox
-          </p>
-          <h2 className="section-title">
-            Skills &amp; <span className="gradient-text">Technologies</span>
-          </h2>
-          <p className="section-subtitle">
-            Languages, frameworks, databases, and enterprise platforms I use to
-            ship production software.
+        <div className="spec-head">
+          <div>
+            <div className="spec-kicker">
+              <span className="spec-index">02</span>
+              <span className="section-label">SYSTEM MATRIX</span>
+            </div>
+            <h2 className="section-title">Technical Stack</h2>
+          </div>
+          <p className="stack-note">
+            Production languages, frameworks, ERP platforms &amp; data stores.
           </p>
         </div>
 
-        <div className="skills-grid">
-          {skillGroups.map(({ id, group, domain, items }, idx) => (
-            <div key={id} className="card skill-group reveal">
-              <div className="skill-group-head">
-                <div className="skill-group-title-wrap">
-                  <span className="skill-group-icon">
-                    {groupIcons[id] || <FaCode />}
-                  </span>
-                  <div>
-                    <span className="skill-domain-tag">{domain}</span>
-                    <h3 className="skill-group-title">{group}</h3>
-                  </div>
-                </div>
-                <span className="skill-count-pill">0{idx + 1}</span>
+        <div className="stack-table">
+          <div className="stack-table-head">
+            <span>ID</span>
+            <span>Domain</span>
+            <span>Technologies</span>
+          </div>
+
+          {skillGroups.map(({ id, group, items }, idx) => (
+            <div key={id} className="stack-row">
+              <span className="stack-id tabular">0{idx + 1}</span>
+              <div className="stack-domain">
+                <span className="stack-domain-name">{group}</span>
+                <span className="stack-count tabular">({items.length})</span>
               </div>
-              <ul className="skill-list">
-                {items.map(({ name, icon }) => (
-                  <li key={name} className="skill-chip">
-                    <span className="skill-icon">{icon}</span>
-                    <span className="skill-name">{name}</span>
+              <ul className="stack-items">
+                {items.map((item) => (
+                  <li key={item} className="tag">
+                    {item}
                   </li>
                 ))}
               </ul>

@@ -8,9 +8,6 @@ const MAX_ATTEMPTS = 40;
  * Owns all scroll positioning for the app:
  *  - a location with a hash scrolls that section into view
  *  - any other navigation starts at the top of the page
- *
- * Integrates directly with Lenis smooth scroll when active,
- * falling back cleanly to native browser scrolling.
  */
 const ScrollManager = () => {
   const { pathname, hash, key, state } = useLocation();
@@ -20,21 +17,13 @@ const ScrollManager = () => {
     const cameFromAnotherRoute = previousPath.current !== pathname;
     previousPath.current = pathname;
 
-    // A section handed over by SectionLink when arriving from another route.
     const target = state?.scrollTo ? `#${state.scrollTo}` : hash || null;
 
     if (!target || target === "#home") {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(0, {
-          immediate: cameFromAnotherRoute,
-          duration: 1.1,
-        });
-      } else {
-        window.scrollTo({
-          top: 0,
-          behavior: cameFromAnotherRoute ? "instant" : "smooth",
-        });
-      }
+      window.scrollTo({
+        top: 0,
+        behavior: cameFromAnotherRoute ? "instant" : "smooth",
+      });
       return;
     }
 
@@ -50,18 +39,10 @@ const ScrollManager = () => {
       }
 
       if (element) {
-        if (window.__lenis) {
-          window.__lenis.scrollTo(element, {
-            offset: -20,
-            immediate: cameFromAnotherRoute,
-            duration: 1.15,
-          });
-        } else {
-          element.scrollIntoView({
-            behavior: cameFromAnotherRoute ? "instant" : "smooth",
-            block: "start",
-          });
-        }
+        element.scrollIntoView({
+          behavior: cameFromAnotherRoute ? "instant" : "smooth",
+          block: "start",
+        });
         return;
       }
 
@@ -70,11 +51,7 @@ const ScrollManager = () => {
         return;
       }
 
-      if (window.__lenis) {
-        window.__lenis.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     };
 
     scrollToTarget();

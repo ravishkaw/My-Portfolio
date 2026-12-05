@@ -15,7 +15,7 @@ const useTheme = () => {
     document.documentElement.dataset.theme = theme;
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#06080f" : "#f8fafc";
+    if (meta) meta.content = theme === "dark" ? "#111110" : "#fafaf9";
 
     try {
       localStorage.setItem(STORAGE_KEY, theme);

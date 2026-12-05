@@ -1,21 +1,19 @@
 .page-section {
-  padding-top: 8rem;
-  min-height: 100vh;
+  padding-top: 3.5rem;
+  min-height: calc(100vh - 140px);
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.88rem;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 500;
   color: var(--text-muted);
-  margin-bottom: 2rem;
-  transition:
-    color var(--transition),
-    transform var(--transition);
+  margin-bottom: 1.75rem;
+  transition: color var(--transition);
 }
 
 .back-link:hover {
-  color: var(--accent-2);
-  transform: translateX(-3px);
+  color: var(--accent);
 }

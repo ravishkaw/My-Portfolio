@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HiMenuAlt4, HiX, HiOutlineSun, HiOutlineMoon } from "react-icons/hi";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { GoArrowUpRight } from "react-icons/go";
 
 import { navLinks, profile } from "../../data";
 import SectionLink from "../SectionLink";
 import useTheme from "../../hooks/useTheme";
 import useActiveSection from "../../hooks/useActiveSection";
 import "./Navbar.css";
-import logo from "../../assets/logo.png";
 
 const sectionIds = navLinks.map((link) => link.section).filter(Boolean);
 
@@ -20,13 +19,12 @@ const Navbar = () => {
   const activeSection = useActiveSection(sectionIds, pathname === "/");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on any navigation
   useEffect(() => setOpen(false), [pathname, hash]);
 
   useEffect(() => {
@@ -46,39 +44,36 @@ const Navbar = () => {
 
       <div className="container navbar-inner">
         <Link to="/" className="brand" aria-label={`${profile.name} Home`}>
-          <img src={logo} alt="RW Logo" className="brand-logo" />
-          <div className="brand-text">
-            <span className="brand-name">Ravishka</span>
-            <span className="brand-role">Software Engineer</span>
-          </div>
+          {profile.name}
         </Link>
 
         <nav className={`nav ${open ? "nav-open" : ""}`} aria-label="Main">
           <ul className="nav-links">
-            {navLinks.map(({ id, name, section }) => (
-              <li key={id}>
-                <SectionLink
-                  section={section}
-                  className={`nav-link ${
-                    isActive(section) ? "nav-link-active" : ""
-                  }`}
-                  aria-current={isActive(section) ? "page" : undefined}
-                  onNavigate={() => setOpen(false)}
-                >
-                  {name}
-                </SectionLink>
-              </li>
-            ))}
+            {navLinks
+              .filter((link) => link.section !== "home")
+              .map(({ id, name, section }) => (
+                <li key={id}>
+                  <SectionLink
+                    section={section}
+                    className={`nav-link ${
+                      isActive(section) ? "nav-link-active" : ""
+                    }`}
+                    aria-current={isActive(section) ? "page" : undefined}
+                    onNavigate={() => setOpen(false)}
+                  >
+                    {name}
+                  </SectionLink>
+                </li>
+              ))}
           </ul>
 
           <a
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary nav-cta"
+            className="nav-link nav-resume"
           >
-            <span>Resume</span>
-            <FaArrowUpRightFromSquare className="nav-cta-icon" />
+            Resume <GoArrowUpRight aria-hidden="true" />
           </a>
         </nav>
 

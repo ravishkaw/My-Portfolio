@@ -7,54 +7,41 @@
 }
 
 /* ============================================================
-   DESIGN SYSTEM — Swiss / Design-Engineer Minimalism
+   DESIGN SYSTEM — Single-Canvas Typographic Craft
    ============================================================ */
 :root {
-  --bg: #fafaf9;
-  --bg-subtle: #f3f2ee;
-  --surface: #ffffff;
-  --border: #e5e3dc;
-  --border-strong: #cfcdc4;
+  --bg: #fafaf8;
+  --border: #e6e5df;
+  --border-strong: #c9c7be;
 
-  --text: #141413;
-  --text-muted: #57564f;
-  --text-dim: #7c7a72;
+  --text: #161614;
+  --text-muted: #5c5b55;
+  --text-dim: #8a8880;
 
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent: #2563eb;
   --on-accent: #ffffff;
-
-  --success: #15803d;
 
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --radius: 6px;
-  --radius-card: 8px;
-  --max-width: 880px;
-  --transition: 150ms ease;
+  --max-width: 1040px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
   --bg: #111110;
-  --bg-subtle: #191917;
-  --surface: #161614;
-  --border: #282724;
-  --border-strong: #3d3c37;
+  --border: #242421;
+  --border-strong: #3c3b36;
 
-  --text: #f3f2ee;
-  --text-muted: #a3a199;
-  --text-dim: #73716a;
+  --text: #ededeb;
+  --text-muted: #9a9890;
+  --text-dim: #686660;
 
   --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.12);
   --on-accent: #111110;
-
-  --success: #4ade80;
 
   color-scheme: dark;
 }
@@ -70,7 +57,7 @@ body {
   font-size: 1rem;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -88,7 +75,7 @@ h5 {
   font-family: var(--font-sans);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text);
 }
 
@@ -114,12 +101,12 @@ ol {
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 /* ============================================================
-   LAYOUT & SECTION RHYTHM
+   LAYOUT & TYPOGRAPHIC CRAFT
    ============================================================ */
 .container {
   width: 100%;
@@ -129,7 +116,7 @@ ol {
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: 3.75rem 0;
 }
 
 .section + .section {
@@ -137,90 +124,62 @@ ol {
 }
 
 .section-head {
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
 }
 
 .section-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-dim);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .section-title {
-  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
   font-weight: 600;
   letter-spacing: -0.025em;
 }
 
 .section-subtitle {
   color: var(--text-muted);
-  max-width: 60ch;
-  font-size: 0.96rem;
-  margin-top: 0.5rem;
+  max-width: 58ch;
+  font-size: 0.94rem;
+  margin-top: 0.45rem;
   line-height: 1.6;
 }
 
-/* ============================================================
-   BUTTONS & INLINE CONTROLS
-   ============================================================ */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.58rem 1rem;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.88rem;
-  line-height: 1.25;
-  cursor: pointer;
+/* Crafted underline link */
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
   transition:
-    background-color var(--transition),
-    border-color var(--transition),
-    color var(--transition);
+    color var(--transition),
+    text-decoration-color var(--transition);
 }
 
-.btn-primary {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
-}
-
-.btn-primary:hover {
-  opacity: 0.88;
-}
-
-.btn-ghost {
-  background: transparent;
-  border-color: var(--border-strong);
+.link-underline:hover {
   color: var(--text);
+  text-decoration-color: var(--text);
 }
 
-.btn-ghost:hover {
-  background: var(--bg-subtle);
-  border-color: var(--text-dim);
+.arrow-nudge-right,
+.arrow-nudge-up {
+  transition: transform var(--transition);
 }
 
-/* ============================================================
-   TAGS & UTILITIES
-   ============================================================ */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 400;
-  padding: 0.18rem 0.52rem;
-  border-radius: 4px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+a:hover > .arrow-nudge-right,
+button:hover > .arrow-nudge-right {
+  transform: translateX(3px);
+}
+
+a:hover > .arrow-nudge-up,
+button:hover > .arrow-nudge-up {
+  transform: translate(2px, -2px);
 }
 
 .tabular {
@@ -228,9 +187,9 @@ ol {
 }
 
 .loading {
-  margin: 2.5rem 0;
-  width: 1.5rem;
-  height: 1.5rem;
+  margin: 2rem 0;
+  width: 1.35rem;
+  height: 1.35rem;
   border-radius: 50%;
   border: 2px solid var(--border);
   border-top-color: var(--text);
@@ -261,6 +220,6 @@ ol {
   }
 
   .section {
-    padding: 3.25rem 0;
+    padding: 2.85rem 0;
   }
 }

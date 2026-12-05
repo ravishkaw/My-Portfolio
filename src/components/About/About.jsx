@@ -8,48 +8,39 @@ const About = () => {
   return (
     <section className="section" id="about">
       <div className="container">
-        <div className="swiss-row">
-          <div className="swiss-aside">
-            <p className="section-label">About</p>
+        <p className="section-label">About</p>
+
+        <div className="about-prose">
+          <p className="about-lead">{profile.aboutIntro}</p>
+          <p>{profile.aboutBody}</p>
+        </div>
+
+        <div className="experience-block">
+          <div className="experience-head">
+            <h2 className="section-label experience-label">Experience</h2>
+            <Link to="/achievements" className="experience-more link-underline">
+              Full timeline{" "}
+              <GoArrowRight className="arrow-nudge-right" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="swiss-main">
-            <div className="about-copy">
-              <p className="about-lead">{profile.aboutIntro}</p>
-              <p>{profile.aboutBody}</p>
-            </div>
-
-            <div className="experience-block">
-              <div className="experience-head">
-                <h2 className="experience-heading">Experience &amp; Education</h2>
-                <Link to="/achievements" className="experience-more">
-                  Full timeline <GoArrowRight aria-hidden="true" />
-                </Link>
-              </div>
-
-              <ol className="experience-list">
-                {highlights.map(
-                  ({ id, title, org, period, badge, description }) => (
-                    <li key={id} className="experience-item">
-                      <span className="experience-period tabular">
-                        {period}
-                      </span>
-                      <div className="experience-content">
-                        <div className="experience-title-row">
-                          <h3 className="experience-title">{title}</h3>
-                          {badge && (
-                            <span className="experience-badge">{badge}</span>
-                          )}
-                        </div>
-                        <p className="experience-org">{org}</p>
-                        <p className="experience-desc">{description}</p>
-                      </div>
-                    </li>
-                  )
-                )}
-              </ol>
-            </div>
-          </div>
+          <ol className="experience-list">
+            {highlights.map(({ id, title, org, period, badge, description }) => (
+              <li key={id} className="experience-item">
+                <span className="experience-period tabular">{period}</span>
+                <div className="experience-content">
+                  <h3 className="experience-title">
+                    {title} <span className="experience-sep">·</span>{" "}
+                    <span className="experience-org">{org}</span>
+                    {badge === "Current" && (
+                      <span className="experience-current"> (Current)</span>
+                    )}
+                  </h3>
+                  <p className="experience-desc">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

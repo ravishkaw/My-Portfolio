@@ -19,7 +19,7 @@ const ProjectsPage = () => {
   return (
     <section className="section page-section">
       <div className="container">
-        <Link to="/" className="back-link">
+        <Link to="/" className="back-link link-underline">
           <GoArrowLeft aria-hidden="true" /> Home
         </Link>
 
@@ -34,7 +34,7 @@ const ProjectsPage = () => {
         {loading ? (
           <div className="loading" aria-label="Loading projects" />
         ) : (
-          <div className="projects-grid">
+          <div className="project-list">
             {projects.map((project) => (
               <ProjectCard key={project.id} {...project} />
             ))}

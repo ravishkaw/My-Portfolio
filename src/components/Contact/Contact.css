@@ -1,55 +1,47 @@
-.contact-sub {
+.contact-lead {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 72ch;
+  line-height: 1.65;
+  margin-top: 0.65rem;
   margin-bottom: 1.5rem;
 }
 
-.contact-actions {
+.contact-primary {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 2.25rem;
-}
-
-.contact-table {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-
-.contact-table-row {
-  display: grid;
-  grid-template-columns: 155px 1fr;
-  gap: 0.3rem 1.5rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border);
   align-items: baseline;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
 }
 
-.contact-table-term {
+.contact-email {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.contact-copy {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--text-dim);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
-.contact-table-val {
-  font-size: 0.92rem;
-  color: var(--text);
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
 }
 
 .contact-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  color: var(--text);
-  transition: color var(--transition);
-}
-
-.contact-link:hover {
-  color: var(--accent);
-}
-
-@media screen and (max-width: 640px) {
-  .contact-table-row {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
-  }
+  gap: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }

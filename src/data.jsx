@@ -1,23 +1,18 @@
 import { FaLinkedin, FaGithub } from "react-icons/fa";
-import {
-  MdEmail,
-  MdPhoneAndroid,
-  MdWhatsapp,
-  MdLocationOn,
-} from "react-icons/md";
+import { MdEmail, MdPhoneAndroid, MdWhatsapp } from "react-icons/md";
 
 export const profile = {
   name: "Ravishka Wijerathne",
+  initials: "RW",
   role: "Software Engineer",
-  company: "Pristine Solutions (Pvt) Ltd",
-  location: "Colombo, Sri Lanka",
-  headline: "Ravishka Wijerathne",
+  company: "Pristine Solutions",
+  location: "Colombo, LK",
   tagline:
-    "I build full-stack web applications, backend APIs, and SAP Business One integrations.",
+    "Full-stack web applications, backend APIs, and SAP Business One integrations.",
   aboutIntro:
-    "I'm a Software Engineer at Pristine Solutions (Pvt) Ltd and a BIT graduate of the University of Colombo.",
+    "I work across the full software lifecycle—from database schemas and backend services to responsive frontends.",
   aboutBody:
-    "My work sits between modern web development and enterprise ERP systems—building TypeScript, React, Angular, Node.js, NestJS, .NET, and Java services backed by MS SQL Server, SAP HANA, and MongoDB, and integrating them with SAP Business One and SAP Customer Checkout.",
+    "My day-to-day spans TypeScript, React, Angular, Node.js, NestJS, .NET, and Java services backed by MS SQL Server, SAP HANA, and MongoDB, connecting modern web apps with SAP Business One and SAP Customer Checkout.",
   resumeUrl:
     "https://drive.google.com/file/d/1iw27BXIuom_5H1RBqT6ZbKy8leJcN6g2/view",
   email: "ravishkawj@gmail.com",
@@ -26,7 +21,7 @@ export const profile = {
 export const navLinks = [
   { id: 1, name: "Home", url: "/", section: "home" },
   { id: 2, name: "About", url: "/#about", section: "about" },
-  { id: 3, name: "Skills", url: "/#skills", section: "skills" },
+  { id: 3, name: "Stack", url: "/#skills", section: "skills" },
   { id: 4, name: "Projects", url: "/#projects", section: "projects" },
   { id: 5, name: "Contact", url: "/#contact", section: "contact" },
 ];
@@ -290,13 +285,6 @@ export const contacts = [
     details: "Message on WhatsApp",
     url: "https://wa.me/message/TXZIG3WXVCNGD1",
     icon: <MdWhatsapp />,
-  },
-  {
-    id: 4,
-    label: "Location",
-    details: "Colombo, Sri Lanka",
-    url: null,
-    icon: <MdLocationOn />,
   },
 ];
 

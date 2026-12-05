@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GoArrowUpRight, GoCheck, GoCopy } from "react-icons/go";
+import { GoArrowUpRight } from "react-icons/go";
 import { contacts, socialLinks, profile } from "../../data";
 import "./Contact.css";
 
@@ -16,93 +16,70 @@ const Contact = () => {
     }
   };
 
+  const secondaryContacts = contacts.filter((c) => c.label !== "Email");
+
   return (
     <section className="section" id="contact">
       <div className="container">
-        <div className="swiss-row">
-          <div className="swiss-aside">
-            <p className="section-label">Contact</p>
-          </div>
+        <p className="section-label">Contact</p>
 
-          <div className="swiss-main">
-            <h2 className="section-title">Get in touch</h2>
-            <p className="section-subtitle contact-sub">
-              Available for software engineering roles, enterprise ERP
-              integrations, or technical collaborations.
-            </p>
+        <p className="contact-lead">
+          Available for software engineering roles, enterprise ERP integrations,
+          or technical collaborations.
+        </p>
 
-            <div className="contact-actions">
-              <a
-                href={`mailto:${profile.email}`}
-                className="btn btn-primary"
-              >
-                Email me <GoArrowUpRight aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="btn btn-ghost"
-                aria-label="Copy email address"
-              >
-                {copied ? (
-                  <>
-                    <GoCheck aria-hidden="true" /> Copied
-                  </>
-                ) : (
-                  <>
-                    <GoCopy aria-hidden="true" /> Copy email
-                  </>
-                )}
-              </button>
-            </div>
-
-            <dl className="contact-table">
-              {contacts.map(({ id, label, details, url }) => (
-                <div key={id} className="contact-table-row">
-                  <dt className="contact-table-term">{label}</dt>
-                  <dd className="contact-table-val">
-                    {url ? (
-                      <a
-                        href={url}
-                        target={url.startsWith("http") ? "_blank" : undefined}
-                        rel={
-                          url.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        className="contact-link"
-                      >
-                        {details}
-                        {url.startsWith("http") && (
-                          <GoArrowUpRight aria-hidden="true" />
-                        )}
-                      </a>
-                    ) : (
-                      <span>{details}</span>
-                    )}
-                  </dd>
-                </div>
-              ))}
-
-              {socialLinks.map(({ id, name, url }) => (
-                <div key={`social-${id}`} className="contact-table-row">
-                  <dt className="contact-table-term">{name}</dt>
-                  <dd className="contact-table-val">
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-link"
-                    >
-                      {url.replace(/^https:\/\/(www\.)?/, "")}{" "}
-                      <GoArrowUpRight aria-hidden="true" />
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="contact-primary">
+          <a
+            href={`mailto:${profile.email}`}
+            className="contact-email link-underline"
+          >
+            {profile.email}
+          </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="contact-copy link-underline"
+          >
+            {copied ? "Copied" : "Copy"}
+          </button>
         </div>
+
+        <ul className="contact-links">
+          {secondaryContacts.map(({ id, label, url }) => (
+            <li key={id}>
+              <a
+                href={url}
+                target={url.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  url.startsWith("http") ? "noopener noreferrer" : undefined
+                }
+                className="contact-link link-underline"
+              >
+                {label}
+                {url.startsWith("http") && (
+                  <GoArrowUpRight
+                    className="arrow-nudge-up"
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            </li>
+          ))}
+
+          {socialLinks.map(({ id, name, url }) => (
+            <li key={`social-${id}`}>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-link link-underline"
+              >
+                {name}{" "}
+                <GoArrowUpRight className="arrow-nudge-up" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

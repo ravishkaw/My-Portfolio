@@ -36,6 +36,10 @@ const Navbar = () => {
 
   const isActive = (section) => pathname === "/" && section === activeSection;
 
+  const visibleLinks = navLinks.filter(
+    (link) => link.section !== "home" && link.section !== "skills"
+  );
+
   return (
     <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
       <a href="#content" className="skip-link">
@@ -44,27 +48,25 @@ const Navbar = () => {
 
       <div className="container navbar-inner">
         <Link to="/" className="brand" aria-label={`${profile.name} Home`}>
-          {profile.name}
+          ~/
         </Link>
 
         <nav className={`nav ${open ? "nav-open" : ""}`} aria-label="Main">
           <ul className="nav-links">
-            {navLinks
-              .filter((link) => link.section !== "home")
-              .map(({ id, name, section }) => (
-                <li key={id}>
-                  <SectionLink
-                    section={section}
-                    className={`nav-link ${
-                      isActive(section) ? "nav-link-active" : ""
-                    }`}
-                    aria-current={isActive(section) ? "page" : undefined}
-                    onNavigate={() => setOpen(false)}
-                  >
-                    {name}
-                  </SectionLink>
-                </li>
-              ))}
+            {visibleLinks.map(({ id, name, section }) => (
+              <li key={id}>
+                <SectionLink
+                  section={section}
+                  className={`nav-link ${
+                    isActive(section) ? "nav-link-active" : ""
+                  }`}
+                  aria-current={isActive(section) ? "page" : undefined}
+                  onNavigate={() => setOpen(false)}
+                >
+                  {name}
+                </SectionLink>
+              </li>
+            ))}
           </ul>
 
           <a
@@ -73,7 +75,7 @@ const Navbar = () => {
             rel="noopener noreferrer"
             className="nav-link nav-resume"
           >
-            Resume <GoArrowUpRight aria-hidden="true" />
+            Resume <GoArrowUpRight className="arrow-nudge-up" aria-hidden="true" />
           </a>
         </nav>
 

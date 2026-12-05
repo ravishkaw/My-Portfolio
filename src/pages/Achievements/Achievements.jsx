@@ -35,7 +35,7 @@ const Achievements = () => {
   return (
     <section className="section page-section">
       <div className="container">
-        <Link to="/" className="back-link">
+        <Link to="/" className="back-link link-underline">
           <GoArrowLeft aria-hidden="true" /> Home
         </Link>
 
@@ -43,9 +43,6 @@ const Achievements = () => {
           <div>
             <p className="section-label">Timeline</p>
             <h1 className="section-title">Experience &amp; Education</h1>
-            <p className="section-subtitle">
-              Engineering roles, responsibilities, degrees, and certifications.
-            </p>
           </div>
 
           <div
@@ -105,10 +102,12 @@ const Achievements = () => {
                 <div className="timeline-date tabular">{dateLabel}</div>
 
                 <div className="timeline-content">
-                  <div className="timeline-header">
-                    <h2 className="timeline-title">{title}</h2>
-                    {badge && <span className="timeline-badge">{badge}</span>}
-                  </div>
+                  <h2 className="timeline-title">
+                    {title}
+                    {badge === "Current" && (
+                      <span className="timeline-current"> (Current)</span>
+                    )}
+                  </h2>
                   <p className="timeline-org">{org}</p>
                   <p className="timeline-desc">{description}</p>
 
@@ -123,13 +122,7 @@ const Achievements = () => {
                   )}
 
                   {tags && tags.length > 0 && (
-                    <div className="timeline-tags">
-                      {tags.map((tag) => (
-                        <span key={tag} className="tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="timeline-stack">{tags.join(", ")}</p>
                   )}
                 </div>
               </li>

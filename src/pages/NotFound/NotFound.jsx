@@ -14,7 +14,7 @@ const NotFound = () => {
         <p className="section-subtitle notfound-text">
           The link may be outdated, or the page has moved.
         </p>
-        <Link to="/" className="btn btn-primary">
+        <Link to="/" className="notfound-back link-underline">
           <GoArrowLeft aria-hidden="true" /> Back home
         </Link>
       </div>

@@ -1,5 +1,5 @@
 .hero {
-  padding: 5rem 0 4.5rem;
+  padding: 5.5rem 0 4rem;
 }
 
 .hero-inner {
@@ -8,65 +8,58 @@
   align-items: flex-start;
 }
 
-.hero-meta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  margin-bottom: 1.1rem;
-}
-
 .hero-title {
-  font-size: clamp(2.1rem, 4.5vw, 2.85rem);
+  font-size: clamp(2rem, 4.2vw, 2.6rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.12;
-  margin-bottom: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.hero-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
 }
 
 .hero-lead {
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
-  max-width: 56ch;
-  line-height: 1.65;
-  margin-bottom: 2rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
+  max-width: 72ch;
+  line-height: 1.68;
+  margin-bottom: 1.75rem;
 }
 
 .hero-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.15rem;
-  margin-left: 0.5rem;
+  gap: 0.65rem 1.35rem;
 }
 
-.hero-text-link {
+.hero-link,
+.hero-email-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--text-muted);
-  transition: color var(--transition);
+  color: var(--text);
 }
 
-.hero-text-link:hover {
-  color: var(--accent);
+.hero-email-btn {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 @media screen and (max-width: 640px) {
   .hero {
-    padding: 3.5rem 0 3.25rem;
-  }
-
-  .hero-links {
-    margin-left: 0;
-    width: 100%;
-    padding-top: 0.35rem;
+    padding: 3.75rem 0 3rem;
   }
 }

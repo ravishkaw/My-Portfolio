@@ -13,10 +13,19 @@
 
 .notfound-code {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   color: var(--text-dim);
 }
 
 .notfound-text {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.notfound-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
 }

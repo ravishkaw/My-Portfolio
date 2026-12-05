@@ -25,6 +25,11 @@
   color: var(--text-muted);
 }
 
+.footer-links a,
+.footer-top {
+  transition: color var(--transition);
+}
+
 .footer-links a:hover,
 .footer-top:hover {
   color: var(--text);
@@ -41,7 +46,6 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  transition: color var(--transition);
 }
 
 @media screen and (max-width: 560px) {

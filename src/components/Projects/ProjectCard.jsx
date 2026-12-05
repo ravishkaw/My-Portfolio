@@ -7,7 +7,7 @@ const ProjectCard = ({ title, url, img, description, tags = [] }) => {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="project-card"
+      className={`project-row ${img ? "project-row-with-img" : ""}`}
     >
       {img && (
         <div className="project-thumb">
@@ -18,19 +18,16 @@ const ProjectCard = ({ title, url, img, description, tags = [] }) => {
       <div className="project-body">
         <div className="project-title-row">
           <h3 className="project-title">{title}</h3>
-          <GoArrowUpRight className="project-arrow" aria-hidden="true" />
+          <GoArrowUpRight
+            className="project-arrow arrow-nudge-up"
+            aria-hidden="true"
+          />
         </div>
 
         {description && <p className="project-desc">{description}</p>}
 
         {tags.length > 0 && (
-          <div className="project-tags">
-            {tags.map((tag) => (
-              <span key={tag} className="tag">
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="project-stack">{tags.join(", ")}</p>
         )}
       </div>
     </a>

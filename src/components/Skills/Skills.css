@@ -1,38 +1,33 @@
-.skills-heading {
-  margin-bottom: 1.5rem;
-}
-
-.skills-spec {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-
-.skills-spec-row {
+.skills-index {
   display: grid;
-  grid-template-columns: 155px 1fr;
-  gap: 0.4rem 1.5rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--border);
-  align-items: baseline;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.65rem 2.5rem;
+  margin-top: 1.15rem;
 }
 
-.skills-spec-term {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-dim);
-}
-
-.skills-spec-def {
+.skills-group-title {
   font-size: 0.94rem;
+  font-weight: 500;
   color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.skills-group-items {
+  font-size: 0.9rem;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
-@media screen and (max-width: 640px) {
-  .skills-spec-row {
+@media screen and (max-width: 768px) {
+  .skills-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 2rem;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .skills-index {
     grid-template-columns: 1fr;
-    gap: 0.25rem;
+    gap: 1.25rem;
   }
 }

@@ -5,25 +5,15 @@ const Skills = () => {
   return (
     <section className="section" id="skills">
       <div className="container">
-        <div className="swiss-row">
-          <div className="swiss-aside">
-            <p className="section-label">Stack</p>
-          </div>
+        <p className="section-label">Stack</p>
 
-          <div className="swiss-main">
-            <h2 className="section-title skills-heading">
-              Technologies &amp; Platforms
-            </h2>
-
-            <dl className="skills-spec">
-              {skillGroups.map(({ id, group, items }) => (
-                <div key={id} className="skills-spec-row">
-                  <dt className="skills-spec-term">{group}</dt>
-                  <dd className="skills-spec-def">{items.join(" · ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="skills-index">
+          {skillGroups.map(({ id, group, items }) => (
+            <div key={id} className="skills-group">
+              <h3 className="skills-group-title">{group}</h3>
+              <p className="skills-group-items">{items.join(", ")}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { GoArrowUp } from "react-icons/go";
 
-import { profile, socialLinks } from "../../data";
+import { profile } from "../../data";
 import "./Footer.css";
 
 const Footer = () => {
@@ -12,18 +12,13 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <p className="footer-copy">
+        <p className="footer-copy tabular">
           &copy; {new Date().getFullYear()} {profile.name}
         </p>
 
         <nav className="footer-links" aria-label="Footer">
+          <Link to="/achievements">Timeline</Link>
           <Link to="/projects">Projects</Link>
-          <Link to="/achievements">Experience</Link>
-          {socialLinks.map(({ id, name, url }) => (
-            <a key={id} href={url} target="_blank" rel="noopener noreferrer">
-              {name}
-            </a>
-          ))}
           <button type="button" className="footer-top" onClick={toTop}>
             Top <GoArrowUp aria-hidden="true" />
           </button>
